@@ -2,7 +2,10 @@ import { IonApp, IonRouterOutlet, IonSplitPane, setupIonicReact } from '@ionic/r
 import { IonReactRouter } from '@ionic/react-router';
 import { Redirect, Route } from 'react-router-dom';
 import Menu from './components/Menu';
-import Page from './pages/Page';
+import Home from './pages/home'
+import MutiplicationTable from './pages/multiplicationTable';
+import QuadraticSolver from './pages/calculate';
+
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -43,12 +46,23 @@ const App: React.FC = () => {
         <IonSplitPane contentId="main">
           <Menu />
           <IonRouterOutlet id="main">
-            <Route path="/" exact={true}>
-              <Redirect to="/folder/Inbox" />
-            </Route>
-            <Route path="/folder/:name" exact={true}>
-              <Page />
-            </Route>
+           
+          <Route path='/home'>
+            <Home />
+          </Route>
+
+          <Route path='/multiplicationTable'>
+            <MutiplicationTable />
+          </Route>
+
+          <Route path='/calculate'>
+            <QuadraticSolver />
+          </Route>
+
+           <Route path='/' exact>
+              <Redirect to='/home' />
+           </Route>
+
           </IonRouterOutlet>
         </IonSplitPane>
       </IonReactRouter>
